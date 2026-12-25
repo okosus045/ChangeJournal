@@ -1,0 +1,71 @@
+{
+  "schema": 1,
+  "source": "fixture",
+  "collected_at": "2026-01-02T10:00:00+00:00",
+  "sections": {
+    "os": {
+      "status": "ok",
+      "rows": [
+        {
+          "build": "26000",
+          "id": "windows",
+          "name": "Windows 11",
+          "version": "10.0"
+        }
+      ]
+    },
+    "software": {
+      "status": "ok",
+      "rows": [
+        {
+          "id": "editor",
+          "name": "Example Editor",
+          "publisher": "Demo",
+          "scope": "current-user",
+          "version": "1.1"
+        },
+        {
+          "id": "music",
+          "name": "Example Player",
+          "version": "3.0"
+        }
+      ]
+    },
+    "drivers": {
+      "status": "ok",
+      "rows": [
+        {
+          "id": "driver",
+          "name": "Example Display Driver",
+          "signed": true,
+          "version": "2.0"
+        }
+      ]
+    },
+    "updates": {
+      "status": "ok",
+      "rows": [
+        {
+          "category": "Update",
+          "id": "KB000000",
+          "installed": "2026-01-02",
+          "name": "KB000000"
+        }
+      ]
+    },
+    "startup": {
+      "status": "ok",
+      "rows": []
+    },
+    "settings": {
+      "status": "ok",
+      "rows": [
+        {
+          "id": "explorer.hidden",
+          "name": "Explorer hidden files",
+          "value": 1
+        }
+      ]
+    }
+  }
+}
