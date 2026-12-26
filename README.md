@@ -1,66 +1,19 @@
-# ChangeJournal
+# ChangeJournal — native C++17
+[Русский](README.ru.md)
 
-**Preview 0.1.0** — [Download the complete source tree (ZIP)](ChangeJournal-0.1.0-source.zip). Extract the archive before running the instructions below. The package includes tests and all nested files.
+Read-only Windows inventory and snapshot comparison: OS version, uninstall-entry software metadata, signed-driver metadata, hotfixes, startup **names only**, and eight fixed non-secret numeric settings. No registry writes, process changes, install/uninstall, arbitrary logs or startup command values. Stable SHA-256 IDs for Windows uninstall/driver/startup rows; no raw device identifiers or command strings. Native Win32 GUI and native C++ normalization/comparison/JSON; collector runs a fixed embedded allowlisted Windows PowerShell query through GetSystemDirectoryW, no profile, system module path, no user-provided script or remote query.
 
+Linux comparison build: `g++ -std=c++17 -O2 -pthread src/main.cpp -o ChangeJournal`.
+CMake: `cmake -S . -B build && cmake --build build --config Release`.
+MSVC: `cl /std:c++17 /EHsc /O2 /DUNICODE /D_UNICODE /DNOMINMAX src\main.cpp user32.lib gdi32.lib comdlg32.lib /Fe:ChangeJournal.exe`.
 
-**See what changed on your PC.** Before troubleshooting a slowdown, driver problem or unexpected behavior, compare a saved known-good inventory with a new one. ChangeJournal is a free, local-only Windows utility. It never changes drivers, registry settings or installed programs.
+- `ChangeJournal gui`: capture/cancel/load before/load current/use current as before/compare/save report.
+- `ChangeJournal capture new.json` Windows only.
+- `ChangeJournal compare before.json after.json --lang en --json --output diff.json` offline, including Linux fixture comparisons.
+- `ChangeJournal --self-test`
 
-[Русский README](README.ru.md)
+Sections unavailable in either snapshot are skipped, not treated as removal. Duplicate conflicting IDs rejected; live and fixture snapshots cannot be mixed, baseline must not be newer. 100k rows per section, 64 MiB snapshot/output and 120s query limits. Startup path explicit local known folders only, direct remote drive/reparse ancestors rejected; mapped/mounted paths and races not an exhaustive security boundary. No automatic external sharing. Reports include names, versions, publisher, scopes and setting values; review locally before sharing. Explicit new-file export; no overwrite or automatic cleanup deletion. Linux GCC synthetic normalization/privacy/diff tests and CLI fixture comparison verified; Windows x64 cross-link verified with Zig c++, real Windows PowerShell/CIM/registry/GUI runtime untested. MIT.
 
-## Quick start
+**Native 0.2.0 migration**: the prior Python 0.1.0 implementation remains available for rollback. The new build does not use Python at runtime. Windows runtime and visual GUI testing remain unverified.
 
-Requirements: Windows 10/11, Python 3.10+ and Windows PowerShell. No administrator elevation is requested; inaccessible groups are marked unavailable. The comparison engine and demo also run on Linux/macOS.
-
-From this directory:
-
-```powershell
-py -m changejournal.gui
-```
-
-With a Windows Python installation that associates .pyw files, you can alternatively double-click ChangeJournal.pyw. A standalone EXE is not included.
-
-The native Tk desktop interface has baseline/current file pickers, snapshot capture with cancellation, a change table with detail pane, English/Russian report output and a JSON report export.
-
-Or use the CLI:
-
-```powershell
-py -m changejournal capture good.snapshot.json
-# Later, when something changes:
-py -m changejournal capture current.snapshot.json
-py -m changejournal compare good.snapshot.json current.snapshot.json
-py -m changejournal compare good.snapshot.json current.snapshot.json --lang ru
-py -m changejournal compare good.snapshot.json current.snapshot.json --output results.report.json
-```
-
-Each capture writes a new file to your chosen path; existing files are never overwritten. There is no background service or scheduler. Capture a baseline while the machine works normally, before making a major change.
-
-## What it compares
-
-| Section | Included evidence |
-|---|---|
-| OS | Windows edition, version and build |
-| Software | Win32 uninstall registry entries: display name, version, publisher, install-date field, user/machine scope |
-| Drivers | PnP signed driver inventory: device name, version, provider, signing status, date |
-| Updates | Hotfix IDs, descriptions and dates returned by Get-HotFix |
-| Startup | Names and scope of common Run/RunOnce entries and Startup-folder files |
-| Settings | Explicit small list of numeric values: hidden files, file extensions, protected files, hibernation, fast startup, update policy, UAC, Game DVR |
-
-Added/removed/changed are observations between timestamps. If either capture could not obtain a section, it is excluded from comparison rather than reported as removed.
-
-## Privacy and limitations
-
-- No network, telemetry, admin elevation, startup command contents, device serials, full user paths, browser data, passwords or token collection. Raw driver identifiers and registry uninstall keys are represented by SHA-256 IDs for stable matching.
-- Names, publishers and version strings are local system metadata; they may still include personal details chosen by software vendors or users. Review reports before sharing.
-- Captures are point-in-time observations. They are not event histories; an item added and removed between snapshots will not be detected.
-- A changed registry key or an updated driver does not prove it caused an issue. Missing data can reflect permission, identity or inventory changes.
-- This is not a full inventory of every Store app, scheduled task, service, Windows update, driver or registry value. Startup command modifications with an unchanged entry name are deliberately not collected.
-- GUI English chrome with English/Russian report text. The current initial release has fixture-backed cloud tests; live Windows collector and visual GUI verification require a Windows test run. Keep both snapshots from the same Windows machine and user.
-
-## Offline demo and tests
-
-```bash
-python -m changejournal compare examples/before.json examples/after.json --lang en
-python -m unittest discover -s tests -v
-```
-
-The example files are synthetic, not real machine inventory. Source is MIT-licensed. Python's standard library suffices; Tk must be available to use the optional GUI. No package install is required from the source directory.
+[Native 0.2.0 source archive](ChangeJournal-0.2.0-native-source.zip)
